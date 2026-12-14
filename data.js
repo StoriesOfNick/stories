@@ -1,2 +1,41 @@
-const STORIES=[{id:'moonlit-library',title:'The Moonlit Library',genre:'Fantasy',emoji:'🌙',colors:['#524080','#a17ac4'],description:'A hidden library opens only when the city falls asleep.',author:'Story Haven',minutes:8,chapters:[{title:'The Door at Midnight',text:[`The rain had stopped just before midnight, leaving the streets shining like ribbons of dark glass. Mira followed the little silver key in her palm, though she could not remember where she had found it.`,`At the end of Willow Lane stood a narrow shop she had passed a hundred times. Tonight, however, its windows glowed with the soft gold of candlelight. Above the door hung a sign: THE MOONLIT LIBRARY.`,`The key turned without a sound. Inside, books rose in impossible towers. A small paper bird fluttered from a shelf and settled on Mira's shoulder.`,`“You're late,” said a voice from behind the counter. An old librarian looked up from a book with no title. “The stories have been waiting for you.”`,`Mira should have been afraid. Instead, she felt the curious certainty that she had finally arrived somewhere she belonged.`]},{title:'A Map Between Pages',text:[`The librarian placed a thin blue book on the counter. It felt warm, as though someone had just been holding it.`,`When Mira opened the cover, a map unfolded from the first page, showing streets that shifted each time she blinked.`,`“Every story leads somewhere,” the librarian explained. “The question is whether you are willing to follow.”`,`On the map, a small golden star appeared beside a river that did not exist in her city. Mira touched it, and the room filled with the sound of rushing water.`,`She closed her eyes and stepped forward.`]}]},{id:'last-train',title:'The Last Train Home',genre:'Mystery',emoji:'🚂',colors:['#24485a','#6b9aa3'],description:'A forgotten ticket leads to a journey nobody remembers.',author:'Story Haven',minutes:6,chapters:[{title:'Platform Nine',text:[`The station clock read 11:59 when Elias found the ticket in his coat pocket. He had never bought it, yet his name was printed neatly across the front.`,`Platform Nine had been closed for years. Tonight, a train waited there with every window lit.`,`A conductor in a navy coat tipped his cap. “We've been expecting you,” he said.`,`Elias glanced behind him. The station was empty. He took one breath, then stepped aboard.`]},{title:'An Empty Carriage',text:[`The carriage smelled faintly of oranges and old newspapers. Every seat was empty except one, where a folded letter waited.`,`The letter contained a single sentence: Remember the place you promised to return to.`,`Outside, the city lights vanished. The train was traveling through a landscape Elias knew only from dreams.`]}]},{id:'wildflower-days',title:'Wildflower Days',genre:'Romance',emoji:'🌷',colors:['#b36b7b','#e6acb0'],description:'Two strangers meet in a tiny flower shop by the sea.',author:'Story Haven',minutes:5,chapters:[{title:'A Bouquet for Tuesday',text:[`Every Tuesday, Noor bought a single sunflower from the shop near the harbor.`,`One bright morning, she found a handwritten note tucked beneath the ribbon: Some days deserve a little more sunshine.`,`She looked up to find the florist smiling as though he knew a secret.`,`“Is this part of the service?” she asked. “Only on Tuesdays,” he replied.`]},{title:'The Sea in Spring',text:[`Spring arrived slowly, carried in by salt air and warm rain.`,`Noor began staying after closing time to help arrange flowers. Their conversations grew from the weather to the places they dreamed of seeing.`,`One evening, they walked to the pier with a bouquet neither of them had remembered to sell.`]}]},{id:'ember-woods',title:'Beyond the Ember Woods',genre:'Adventure',emoji:'🏔️',colors:['#8b5639','#d7a46d'],description:'A young cartographer follows a trail beyond the known world.',author:'Story Haven',minutes:7,chapters:[{title:'The Unfinished Map',text:[`Tavi's grandfather had drawn every road in the valley except one.`,`That road began at the edge of the Ember Woods and ended in a blank stretch of parchment.`,`On her seventeenth birthday, Tavi packed a compass, a notebook, and three apples.`,`The forest was quiet when she entered, but the trees seemed to lean toward her, listening.`]},{title:'A Firefly Compass',text:[`At dusk, a swarm of golden fireflies gathered above the path.`,`They moved together like the needle of a compass, pointing toward a distant mountain.`,`Tavi laughed and followed, drawing a new line across the blank page of her map.`]}]}];
+const STORIES = [{
+	id: 'negligence-covid19',
+	title: 'Negligence',
+	genre: 'Drama',
+	emoji: '🕯️',
+	colors: ['#31525b', '#92a9a0'],
+	description: 'A young woman\'s unsettling dream reminds her loved ones to take pandemic precautions seriously.',
+	author: 'Aluvala Nikhil',
+	minutes: 5,
+	chapters: [
+		{
+			title: 'A Midnight Warning',
+			text: [
+				'Sarayu turns down an outing because of the pandemic and urges her boyfriend, Nikhil, to be careful. That night, a strange caller claiming to be Yama Dharmaraja interrupts her sleep.',
+				'The call grows harder to dismiss when the caller appears to know personal details and promises a chance to protect someone Sarayu loves.'
+			]
+		},
+		{
+			title: 'The Unwelcome Boon',
+			text: [
+				'Through a series of startling signs, Sarayu begins to take the visitor seriously. The warning becomes personal: her boyfriend and her best friend, Aditya, may both face danger because of careless choices.',
+				'Sarayu is told she can save only one of them. Asked to choose, she refuses to value one friendship over the other.'
+			]
+		},
+		{
+			title: 'The Choice She Cannot Make',
+			text: [
+				'Sarayu pleads for both of her loved ones to be spared, but the caller insists that the consequences are beyond her control. Before she can make a choice, an unexpected message changes the course of the vision.',
+				'Overwhelmed, she tries to call back—and then wakes to find that the frightening encounter may have been a dream.'
+			]
+		},
+		{
+			title: 'A Morning Reminder',
+			text: [
+				'Back in ordinary life, Sarayu checks that the dream’s details were not real and calls Nikhil. When he mentions his plans, she repeats her warning to take sensible precautions.',
+				'The story closes with a reminder to avoid negligence, follow public-health guidance, and care for one another. This chaptered synopsis is based on the story by Aluvala Nikhil.',
+			]
+		}
+	]
+}];
 function urlFor(id){return 'story.html?id='+encodeURIComponent(id)}function cover(s){return `<div class="cover" style="background:linear-gradient(145deg,${s.colors.join(',')})"><span class="cover-icon">${s.emoji}</span><span class="cover-title">${s.title}</span></div>`}function card(s){return `<a class="card" href="${urlFor(s.id)}">${cover(s)}<div class="card-body"><span class="tag">${s.genre}</span><h3>${s.title}</h3><p>${s.description}</p><div class="meta"><span>✦ ${s.author}</span><span>◷ ${s.minutes} min</span></div></div></a>`}function renderCards(el,stories){el.innerHTML=stories.length?stories.map(card).join(''):'<div class="empty">No stories found. Try another search or category.</div>'}function getStory(){return STORIES.find(s=>s.id===new URLSearchParams(location.search).get('id'))}function getChapter(){let n=Number(new URLSearchParams(location.search).get('chapter')||1);return Number.isInteger(n)&&n>0?n:1}function readUrl(s,n){return `read.html?id=${encodeURIComponent(s.id)}&chapter=${n}`}

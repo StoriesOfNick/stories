@@ -1,1 +1,56 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#faf8f5"><meta name="description" content="Story Haven: a cozy place to discover and read short stories."><title>Explore stories | Story Haven</title><link rel="stylesheet" href="styles.css"></head><body><header class="topbar"><div class="wrap nav"><a class="brand" href="index.html"><span class="brandmark">✦</span> storyhaven<span style="color:var(--accent)">.</span></a><nav class="links" aria-label="Main navigation"><a href="index.html">Home</a><a href="library.html">Explore stories</a><a href="about.html">About</a></nav><div class="navright"><button class="pill" data-theme type="button" aria-label="Toggle dark mode">☾ Theme</button><a class="pill primary" href="library.html">Start reading ↗</a><button class="pill menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileLinks">☰</button></div></div><nav class="mobile-links wrap" id="mobileLinks" aria-label="Mobile navigation"><a href="index.html">Home</a><a href="library.html">Explore stories</a><a href="about.html">About</a><button class="pill" data-theme type="button">☾ Toggle theme</button></nav></header><main><div class="wrap"><section class="page-header"><span class="eyebrow">The story collection</span><h1 class="page-title">Find your next read.</h1><p class="subtext">Explore a little wonder, mystery, adventure, and heart.</p><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search titles, genres, descriptions…" aria-label="Search stories"></label><div class="filters" id="filters" aria-label="Filter by genre"></div></section><section class="section" style="padding-top:0"><div class="section-head"><div><h2>All stories</h2><p id="count" aria-live="polite"></p></div></div><div class="grid" id="results"></div></section></div></main><footer class="footer"><div class="wrap footer-inner"><span>✦ storyhaven. &nbsp; Stories for the curious mind.</span><span>© 2026 Story Haven · Made for readers</span></div></footer><script src="data.js"></script><script src="app.js"></script><script>let genre='All';const filters=document.getElementById('filters'),search=document.getElementById('search');const genres=['All',...new Set(STORIES.map(s=>s.genre))];filters.innerHTML=genres.map(g=>`<button class="chip ${g==='All'?'active':''}" type="button" data-genre="${g}">${g}</button>`).join('');function update(){let q=search.value.trim().toLowerCase();let items=STORIES.filter(s=>(genre==='All'||s.genre===genre)&&[s.title,s.genre,s.description].join(' ').toLowerCase().includes(q));renderCards(document.getElementById('results'),items);document.getElementById('count').textContent=`${items.length} ${items.length===1?'story':'stories'} to explore`;}filters.addEventListener('click',e=>{let b=e.target.closest('[data-genre]');if(!b)return;genre=b.dataset.genre;filters.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));update()});search.addEventListener('input',update);update();</script></body></html>
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#faf8f5">
+    <meta name="description" content="NickStories: discover and read captivating short stories.">
+    <title>Explore stories | NickStories</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="wrap nav"><a class="brand" href="index.html"><span class="brandmark">✦</span> NickStories</a>
+            <nav class="links" aria-label="Main navigation"><a href="index.html">Home</a><a href="library.html">Explore
+                    stories</a><a href="anecdotes.html">Anecdotes</a><a href="about.html">About</a></nav>
+            <div class="navright"><button class="pill" data-theme type="button" aria-label="Toggle dark mode">☾
+                    Theme</button><a class="pill primary" href="library.html">Start reading ↗</a><button
+                    class="pill menu" id="menuBtn" type="button" aria-expanded="false"
+                    aria-controls="mobileLinks">☰</button></div>
+        </div>
+        <nav class="mobile-links wrap" id="mobileLinks" aria-label="Mobile navigation"><a href="index.html">Home</a><a
+                href="library.html">Explore stories</a><a href="anecdotes.html">Anecdotes</a><a href="about.html">About</a><button class="pill" data-theme
+                type="button">☾ Toggle theme</button></nav>
+    </header>
+    <main>
+        <div class="wrap">
+            <section class="page-header"><span class="eyebrow">The story collection</span>
+                <h1 class="page-title">Find your next read.</h1>
+                <p class="subtext">Explore a little wonder, mystery, adventure, and heart.</p><label
+                    class="search"><span aria-hidden="true">⌕</span><input id="search" type="search"
+                        placeholder="Search titles, genres, descriptions…" aria-label="Search stories"></label>
+                <div class="filters" id="filters" aria-label="Filter by genre"></div>
+            </section>
+            <section class="section" style="padding-top:0">
+                <div class="section-head">
+                    <div>
+                        <h2>All stories</h2>
+                        <p id="count" aria-live="polite"></p>
+                    </div>
+                </div>
+                <div class="grid" id="results"></div>
+            </section>
+        </div>
+    </main>
+    <footer class="footer">
+        <div class="wrap footer-inner"><span>✦ NickStories&nbsp; Stories for curious minds.</span><span>© 2026
+                NickStories · Made for readers</span></div>
+    </footer>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+    <script>let genre = 'All'; const filters = document.getElementById('filters'), search = document.getElementById('search'); const genres = ['All', ...new Set(STORIES.map(s => s.genre))]; filters.innerHTML = genres.map(g => `<button class="chip ${g === 'All' ? 'active' : ''}" type="button" data-genre="${g}">${g}</button>`).join(''); function update() { let q = search.value.trim().toLowerCase(); let items = STORIES.filter(s => (genre === 'All' || s.genre === genre) && [s.title, s.genre, s.description].join(' ').toLowerCase().includes(q)); renderCards(document.getElementById('results'), items); document.getElementById('count').textContent = `${items.length} ${items.length === 1 ? 'story' : 'stories'} to explore`; } filters.addEventListener('click', e => { let b = e.target.closest('[data-genre]'); if (!b) return; genre = b.dataset.genre; filters.querySelectorAll('button').forEach(x => x.classList.toggle('active', x === b)); update() }); search.addEventListener('input', update); update();</script>
+</body>
+
+</html>

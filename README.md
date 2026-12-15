@@ -1,4 +1,4 @@
-# Story Haven 📚
+# NickStories 📚
 
 A polished, mobile-first static story reading website ready for **GitHub Pages**.
 
@@ -9,6 +9,7 @@ A polished, mobile-first static story reading website ready for **GitHub Pages**
 - `read.html?id=moonlit-library&chapter=1` — chapter reader, dark mode, font size controls
 - `about.html` — about page
 - `404.html` — missing page fallback
+- `anecdotes.html` — Anecdotes landing page linking to the Instagram highlight
 
 ## Publish to GitHub Pages
 1. Create a **public** GitHub repository, for example `story-website`.

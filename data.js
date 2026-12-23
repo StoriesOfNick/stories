@@ -149,6 +149,98 @@ const STORIES = [{
 		}
 	]
 }, {
+	id: 'what-does-it-cost-you',
+	title: 'What Does It Cost You?',
+	genre: 'Perspective',
+	emoji: '🏔️',
+	colors: ['#31525b', '#c8a96b'],
+	description: 'A hill, a bottle of water, and three men reveal how cost is shaped by circumstance, dignity, and perspective.',
+	author: 'Aluvala Nikhil',
+	minutes: 8,
+	chapters: [
+		{
+			title: '❓ The Question',
+			text: [
+				'“What would it cost you to buy something I like?” Put that sentence in front of three different people and each will feel something different, because the cost is never only the price. One person hears a question about status. Another hears a budget being checked line by line. A third hears the possibility of a meal. None of this is a rule, because there are generous rich people and stingy poor ones. It only means that the same question lands differently depending on where you stand and what you have been through.',
+				'This is a story about three people who stood on the same hill.'
+			]
+		},
+		{
+			title: '🥾 The Climb',
+			text: [
+				'Mani owned three textile showrooms. Raju taught mathematics at a government school and was still paying off his scooter in monthly instalments. Ravi sold flowers from a small stall at the foot of the hill, and every morning he carried a basket of fresh garlands up to the temple for the daily puja.',
+				'Until a year ago, Ravi had been Mani’s driver. For six years nobody had asked him for anything; he was only told where to go, when to stop and how long to wait. Then he asked Mani for two months’ salary in advance to pay his daughter’s college fees, and Mani refused.',
+				'As Ravi was leaving, he overheard Mani tell his wife, “If he takes that money and disappears, who will drive our car?” Ravi left the job for his respect, and Mani had never quite forgiven him for it.',
+				'They set out for the hill temple on a Tuesday, when the trek was said to be easy and weekdays meant fewer crowds. What nobody mentioned was that weekdays also meant no stalls on the hill.',
+				'Mani arrived with a heavy rucksack and no porter, because his new driver had not turned up. At the foot of the hill, he saw Ravi and said from old habit, “Ravi, carry my bag up. I will pay you.”',
+				'“I don’t carry bags any more, sir,” Ravi said, and walked ahead with his flowers. Mani hoisted the rucksack onto his own shoulder and muttered all the way up.',
+				'Raju had filled two steel bottles at home and counted them like coins. Mani had finished his bottle in the first hour, as a man does when he has never had to ration anything. Ravi had left before dawn for the flower market and carried no water.'
+			]
+		},
+		{
+			title: '💧 The Water',
+			text: [
+				'Halfway up, Ravi’s legs gave way and he fell, and the garlands spilled across the path.',
+				'Raju reached him first. He sprinkled water on his face, lifted his head, and held a bottle to his lips. The arithmetic ran on its own: one and a half bottles left, three people still to climb, and the whole descent to come. He poured anyway.',
+				'Mani stood over them, the rucksack dragging at his shoulder. His hand went to his wallet, as it always did when there was a problem, but stopped. There was nothing on that hill his wallet could buy.',
+				'“Save the water,” he said. “We have to go back down.”',
+				'“If we are in a position to save a life with what we have,” Raju said, “then as human beings we need to do our best.” His hands were not quite steady. He was not sure he was right. He only knew he could not bear to be wrong in the other direction.',
+				'Mani laughed, though there was no pleasure in it. “This is Kali Yuga. Eleven years ago my partner took my money, and my brother did not answer the phone when I was in hospital. Nobody comes, Raju. If you are in trouble, nobody will be there except yourself. Help yourself first.”',
+				'Ravi opened his eyes. “Thank you,” he said to Raju. “Because of people like you, humanity still exists.” Then he turned to Mani. “Six years I drove you, sir, and I left because I wanted respect. Today I lay on this path, and you could not spare me a glass of water. I think I was right to leave.”',
+				'He gathered the spilled garlands back into his basket, one by one. “My answer at the foot of the hill has not changed, sir. Carry your own bag.”'
+			]
+		},
+		{
+			title: '🎒 The Bag',
+			text: [
+				'Mani hoisted the rucksack again, though he had never carried it this far in his life. Five steps later, he fainted.',
+				'Raju, who had every reason to walk on, knelt and gave Mani water again. He did not say “I told you so.” He did not say anything.',
+				'Mani came round ashamed, and did what he always did with shame: he gave an order. “Carry the bag.”',
+				'“I’ll hold your arm,” Raju said. “I won’t carry your bag. If it needs carrying, ask him.”',
+				'Mani turned to Ravi, who had stopped five steps back, the basket on his arm. “Ravi,” Mani said, and for a moment he searched for another word and could not find it. “Carry it. I will pay you five times what any porter would ask.”',
+				'“Ask me properly,” Ravi said.',
+				'Mani could not bring himself to say please. So he named the sum again. Ravi had refused twice and meant it both times. Then he heard the amount. It was more than the advance Mani had once refused him: his daughter’s college fees for the year, with something left over.',
+				'Ravi closed his eyes, walked back, slung the rucksack over one shoulder, and lifted his flower basket onto the other. “I am not taking it because you asked, sir,” he said. “I am taking it because my daughter’s fees are due on Monday. You can pay for my back. You cannot buy the rest of me.”',
+				'Three men lived through that moment and understood it three ways. Mani believed that he had bought what he needed. Raju wanted Ravi to refuse, then realised that refusing was a luxury for a man whose own bills were already paid. Ravi knew he had sold an hour of his back and kept everything else.'
+			]
+		},
+		{
+			title: '🛕 The Top',
+			text: [
+				'They reached the temple in the late afternoon. Raju’s last bottle was empty. Beside the temple door stood a clay pot of cold water with a steel tumbler chained to it. An old caretaker filled it for each of them without a word.',
+				'The water had been there all along.',
+				'Mani looked at the pot and laughed, a cracked and honest laugh. All that fear had been for nothing, yet none of them could have known that at the foot of the hill.',
+				'Then Mani took out his wallet again. “What do I owe you for the water?”',
+				'“Nothing,” said Raju.',
+				'Mani stood with the notes in his hand, holding a kindness he could not settle in cash. He put the notes away. Then he turned to Ravi and said, “Thank you.” He said it awkwardly, like someone trying a language he had learned too late.',
+				'Ravi nodded. It was not forgiveness. It was a start.',
+				'Raju watched the two of them, and his own words from the path came back: if we are in a position to save a life with what we have. He had thought the weight lay in what we have. Now he saw that it lay in position.',
+				'Mani’s position was betrayal and abandonment. Ravi’s was a fee due on Monday. Raju’s was two full bottles and a salary that would arrive at the end of the month. None of them had chosen where they stood. Raju realised that, on another day with another bill due, he might have counted the water differently.',
+				'Inside, Ravi handed his garlands to the priest. Mani folded his hands without knowing what to ask for. Raju gave thanks that, today, he had been the man with two bottles. Ravi simply said thank you, and meant it deeply.'
+			]
+		},
+		{
+			title: '👁️ The Fourth Man',
+			text: [
+				'There was a fourth man on the hill that day, and none of the others noticed him. He walked behind them with a full bottle in his bag and saw everything.',
+				'He saw Mani refuse the water and thought, what a heartless man. He saw Raju give it away and thought, what a fool, giving away what he might need. He saw Ravi take the money and thought, so much for his respect; everyone has a price. He never stepped forward once, and his bottle stayed full.',
+				'He reached the temple with every drop he had carried and no kindness to his name. He had carried no rucksack, yet he was more tired than any of them, because he had spent the whole climb carrying three verdicts.',
+				'Those verdicts did not make Mani kinder, Raju braver or Ravi richer, and they did not make the fourth man any better. He judged each of them as if their choices had been free, never asking what each man carried beside a bag or a basket—or how he himself would have walked in their place.',
+				'What does it cost to buy something you like? On that hill, the answer was different for each of them. For Mani, it cost his pride. For Raju, it cost half a bottle and the belief that his goodness was all his own. For Ravi, it cost an hour of his back and none of his dignity. For the fourth man, who liked being right, it cost the whole climb.'
+			]
+		},
+		{
+			title: '🌄 Conclusion',
+			text: [
+				'Perspective changes. Sometimes it changes with circumstances, as it did for Raju, whose open hand came from two full bottles. Sometimes it changes with respect, as it did for Ravi, who gave up a job to keep his. Sometimes it changes with money, as it did for Mani, who believed a sum could settle anything.',
+				'What matters most is being true to yourself. A person can be without money, status or comfort and still be whole. Ravi had little money and remained whole because, even while accepting the sum, he said plainly why he took it and what it could not buy.',
+				'Mani had money, and he began to find his way back only when he admitted he could not pay for a kindness. The fourth man had his water, his comfort and his certainty, and still reached the top with nothing, because he spent the climb judging other people and never met himself.',
+				'The hill was the same. The water was the same. Three men met them with whatever their lives had handed them: a betrayal, a salary still to come, a fee due on Monday. The fourth only watched and judged, and judging others never carried anyone one step up the hill, least of all himself.',
+				'Lose one of the three—money, respect or perspective—and you can climb again. Lose yourself, and you lose the very reason you wanted them.'
+			]
+		}
+	]
+}, {
 	id: 'being-a-rcb-fan',
 	title: 'Being A RCB Fan',
 	genre: 'Sports',

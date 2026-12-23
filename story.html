@@ -1,1 +1,41 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#faf8f5"><meta name="description" content="NickStories: discover and read captivating short stories."><title>Story details | NickStories</title><link rel="stylesheet" href="styles.css"></head><body><header class="topbar"><div class="wrap nav"><a class="brand" href="index.html"><span class="brandmark">✦</span> NickStories</a><nav class="links" aria-label="Main navigation"><a href="index.html">Home</a><a href="library.html">Explore stories</a><a href="anecdotes.html">Anecdotes</a><a href="about.html">About</a></nav><div class="navright"><button class="pill" data-theme type="button" aria-label="Toggle dark mode">☾ Theme</button><a class="pill primary" href="library.html">Start reading ↗</a><button class="pill menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileLinks">☰</button></div></div><nav class="mobile-links wrap" id="mobileLinks" aria-label="Mobile navigation"><a href="index.html">Home</a><a href="library.html">Explore stories</a><a href="anecdotes.html">Anecdotes</a><a href="about.html">About</a><button class="pill" data-theme type="button">☾ Toggle theme</button></nav></header><main><div class="wrap"><div id="detail"></div></div></main><footer class="footer"><div class="wrap footer-inner"><span>✦ NickStories &nbsp; Stories for curious minds.</span><span>© 2026 NickStories · Made for readers</span></div></footer><script src="data.js"></script><script src="app.js"></script><script>const s=getStory(),el=document.getElementById('detail');if(!s){el.innerHTML='<section class="page-header"><h1>Story not found</h1><a class="btn primary" href="library.html">Back to library</a></section>'}else{document.title=s.title+' | NickStories';el.innerHTML=`<section class="story-hero">${cover(s)}<div><span class="tag">${s.genre}</span><h1>${s.title}</h1><p>${s.description} Settle in and enjoy this short, original story, chapter by chapter.</p><p>✦ By ${s.author} &nbsp; · &nbsp; ◷ ${s.minutes} min read &nbsp; · &nbsp; ${s.chapters.length} chapters</p><div class="actions"><a class="btn primary" href="${readUrl(s,1)}">Start reading →</a><a class="btn" href="library.html">← All stories</a></div></div></section><section class="section"><div class="section-head"><div><span class="eyebrow">Table of contents</span><h2>Chapters</h2></div></div><div class="chapter-list">${s.chapters.map((c,i)=>`<a class="chapter-row" href="${readUrl(s,i+1)}"><span><span class="eyebrow">Chapter ${i+1}</span><br><strong>${c.title}</strong></span><span style="color:var(--accent)">Read →</span></a>`).join('')}</div></section>`;}</script></body></html>
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#faf8f5">
+    <meta name="description" content="NickStories: discover and read captivating short stories.">
+    <title>Story details | NickStories</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="wrap nav"><a class="brand" href="index.html"><span class="brandmark">✦</span> NickStories</a>
+            <nav class="links" aria-label="Main navigation"><a href="index.html">Home</a><a href="library.html">Explore
+                    stories</a><a href="anecdotes.html">Anecdotes</a><a href="about.html">About</a></nav>
+            <div class="navright"><button class="pill" data-theme type="button" aria-label="Toggle dark mode">☾
+                    Theme</button><a class="pill primary" href="library.html">Start reading ↗</a><button
+                    class="pill menu" id="menuBtn" type="button" aria-expanded="false"
+                    aria-controls="mobileLinks">☰</button></div>
+        </div>
+        <nav class="mobile-links wrap" id="mobileLinks" aria-label="Mobile navigation"><a href="index.html">Home</a><a
+                href="library.html">Explore stories</a><a href="anecdotes.html">Anecdotes</a><a
+                href="about.html">About</a><button class="pill" data-theme type="button">☾ Toggle theme</button></nav>
+    </header>
+    <main>
+        <div class="wrap">
+            <div id="detail"></div>
+        </div>
+    </main>
+    <footer class="footer">
+        <div class="wrap footer-inner"><span>✦ NickStories &nbsp; Stories for curious minds.</span><span>© 2026
+                NickStories · Made for readers</span></div>
+    </footer>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+    <script>const s = getStory(), el = document.getElementById('detail'); if (!s) { el.innerHTML = '<section class="page-header"><h1>Story not found</h1><a class="btn primary" href="library.html">Back to library</a></section>' } else { document.title = s.title + ' | NickStories'; el.innerHTML = `<section class="story-hero">${cover(s)}<div><span class="tag">${s.genre}</span><h1>${s.title}</h1><p>${s.description} Settle in and enjoy this short, original story, chapter by chapter.</p><p>✦ By ${s.author} &nbsp; · &nbsp; ◷ ${s.minutes} min read &nbsp; · &nbsp; ${s.chapters.length} chapters</p><div class="actions"><a class="btn primary" href="${readUrl(s, 1)}">Start reading →</a><a class="btn" href="library.html">← All stories</a></div></div></section><section class="section"><div class="section-head"><div><span class="eyebrow">Table of contents</span><h2>Chapters</h2></div></div><div class="chapter-list">${s.chapters.map((c, i) => `<a class="chapter-row" href="${readUrl(s, i + 1)}"><span><span class="eyebrow">Chapter ${i + 1}</span><br><strong>${c.title}</strong></span><span style="color:var(--accent)">Read →</span></a>`).join('')}</div></section>`; }</script>
+</body>
+
+</html>

@@ -38,11 +38,24 @@
                     </p>
                 </div>
                 <div class="hero-art" role="img" aria-label="Illustration of a storybook">
+                    <span class="hero-ring hero-ring-a" aria-hidden="true"></span>
+                    <span class="hero-ring hero-ring-b" aria-hidden="true"></span>
+                    <span class="scene-star" aria-hidden="true">✦</span>
+                    <div class="scene-ui" aria-hidden="true"><span>FIELD NOTE&nbsp; / &nbsp;001</span><span>STORY SIGNAL <i></i></span></div>
                     <div class="hero-book"><small>NickStories</small><strong>Between<br>the<br>Pages</strong><span>AN OPEN
                             WORLD AWAITS ✦</span>
                     </div>
+                    <div class="scene-coordinates" aria-hidden="true"><span>37° 33′ N</span><span>LET THE WORLD FALL AWAY</span></div>
                 </div>
             </section>
+            <div class="signal-strip" role="group" aria-label="NickStories collection overview">
+                <div><strong id="storyCount">04</strong><span>worlds to enter</span></div>
+                <span class="signal-divider" aria-hidden="true">✳</span>
+                <div><strong id="chapterCount">18</strong><span>chapters to wander</span></div>
+                <span class="signal-divider" aria-hidden="true">✳</span>
+                <div><strong id="minuteCount">19</strong><span>minutes of elsewhere</span></div>
+                <span class="signal-index" aria-hidden="true">Nº 01 — THE READING ROOM</span>
+            </div>
             <section class="section" id="featured">
                 <div class="section-head">
                     <div><span class="eyebrow">Handpicked for you</span>
@@ -51,6 +64,29 @@
                     </div><a class="text-link" href="library.html">View all stories →</a>
                 </div>
                 <div class="grid" id="featuredGrid"></div>
+            </section>
+            <section class="portal-story" aria-labelledby="portalTitle">
+                <div class="portal-visual" aria-hidden="true">
+                    <div class="portal-orbit portal-orbit-one"></div>
+                    <div class="portal-orbit portal-orbit-two"></div>
+                    <div class="portal-orbit portal-orbit-three"></div>
+                    <div class="portal-core"><span>✦</span></div>
+                    <span class="portal-label portal-label-top">TRANSMISSION / OPEN</span>
+                    <span class="portal-label portal-label-bottom">A QUIETER KIND OF INFINITE</span>
+                    <span class="portal-node portal-node-one"></span>
+                    <span class="portal-node portal-node-two"></span>
+                </div>
+                <div class="portal-copy">
+                    <span class="eyebrow">A small portal in your pocket</span>
+                    <h2 id="portalTitle">Leave the feed.<br><em>Enter the feeling.</em></h2>
+                    <p>Somewhere between the first line and the last, the room gets quieter. A character becomes familiar. A thought stays with you longer than expected.</p>
+                    <div class="portal-steps" role="group" aria-label="A reading ritual">
+                        <div class="portal-step"><span>01</span><p><strong>Choose a signal</strong><small>Find the story that finds you.</small></p><i>↗</i></div>
+                        <div class="portal-step"><span>02</span><p><strong>Take your time</strong><small>One page. Your own pace.</small></p><i>↗</i></div>
+                        <div class="portal-step"><span>03</span><p><strong>Carry a little wonder</strong><small>Let the ending follow you.</small></p><i>↗</i></div>
+                    </div>
+                    <a class="text-link portal-link" href="library.html">Find your next world <span>↗</span></a>
+                </div>
             </section>
             <section class="section">
                 <div class="band">
@@ -68,7 +104,7 @@
     </footer>
     <script src="data.js"></script>
     <script src="app.js"></script>
-    <script>renderCards(document.getElementById("featuredGrid"), STORIES);</script>
+    <script>renderCards(document.getElementById("featuredGrid"), STORIES); const totalChapters = STORIES.reduce((sum, story) => sum + story.chapters.length, 0); const totalMinutes = STORIES.reduce((sum, story) => sum + story.minutes, 0); document.getElementById('storyCount').textContent = String(STORIES.length).padStart(2, '0'); document.getElementById('chapterCount').textContent = String(totalChapters).padStart(2, '0'); document.getElementById('minuteCount').textContent = String(totalMinutes).padStart(2, '0');</script>
 </body>
 
 </html>

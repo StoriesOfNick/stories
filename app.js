@@ -1,3 +1,62 @@
+// Add your GoatCounter site's counting endpoint here after creating a site.
+// Example: https://your-code.goatcounter.com/count
+const GOATCOUNTER_ENDPOINT = 'https://nickstories.goatcounter.com/count';
+
+function initViewCounter() {
+  const footer = document.querySelector('.footer-inner');
+  if (!footer || footer.querySelector('.view-counter')) return;
+
+  const counter = document.createElement('div');
+  counter.className = 'view-counter';
+  counter.setAttribute('role', 'status');
+  counter.setAttribute('aria-label', 'Total site views');
+  counter.innerHTML = `
+    <span class="view-counter-mark" aria-hidden="true">✦</span>
+    <span class="view-counter-copy">
+      <span class="view-counter-label">Total views</span>
+      <strong class="view-counter-value" aria-live="polite">—</strong>
+    </span>
+    <span class="view-counter-caption">All-time visits</span>`;
+  footer.insertBefore(counter, footer.lastElementChild);
+
+  const value = counter.querySelector('.view-counter-value');
+  const caption = counter.querySelector('.view-counter-caption');
+  if (!GOATCOUNTER_ENDPOINT) {
+    caption.textContent = 'Counter setup required';
+    return;
+  }
+
+  let endpoint;
+  try {
+    endpoint = new URL(GOATCOUNTER_ENDPOINT);
+    if (endpoint.protocol !== 'https:' || !endpoint.pathname.endsWith('/count')) throw new Error('Invalid endpoint');
+  } catch {
+    caption.textContent = 'Counter setup required';
+    return;
+  }
+
+  const tracker = document.createElement('script');
+  tracker.async = true;
+  tracker.src = 'https://gc.zgo.at/count.js';
+  tracker.dataset.goatcounter = endpoint.href;
+  document.head.append(tracker);
+
+  fetch(`${endpoint.origin}/counter/TOTAL.json`, { mode: 'cors', credentials: 'omit', cache: 'no-store' })
+    .then(response => {
+      if (!response.ok) throw new Error('Counter request failed');
+      return response.json();
+    })
+    .then(data => {
+      if (typeof data.count !== 'string' && typeof data.count !== 'number') throw new Error('Counter response was invalid');
+      value.textContent = data.count.toLocaleString?.() ?? String(data.count);
+      caption.textContent = 'All-time visits';
+    })
+    .catch(() => {
+      value.textContent = '—';
+      caption.textContent = 'Count temporarily unavailable';
+    });
+}
+
 function initCommon() {
   const body = document.body;
   const nav = document.querySelector('#mobileLinks');
@@ -5,6 +64,8 @@ function initCommon() {
   const themeKey = 'nickstories-theme';
   const savedTheme = localStorage.getItem(themeKey) || localStorage.getItem('storyhaven-theme');
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  initViewCounter();
 
   const icon = (name) => {
     const icons = {

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#10100e">
+    <meta name="description" content="Private anecdote editor for NickStories.">
+    <title>Anecdote editor | NickStories</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="wrap admin-main">
+        <section class="page-header admin-heading">
+            <a class="brand admin-brand" href="anecdotes.html"><span class="brandmark"></span> NickStories</a>
+            <span class="eyebrow">Private writing desk</span>
+            <h1 class="page-title">Add a little moment.</h1>
+            <p class="subtext">Write an anecdote in three fields. Its publish date is added automatically.</p>
+        </section>
+
+        <section class="about-box admin-panel" id="editorPanel" hidden>
+            <div class="admin-panel-heading">
+                <div><span class="eyebrow">New entry</span><h2>Shape your story</h2></div>
+                <button class="btn" id="logoutButton" type="button">Log out</button>
+            </div>
+            <form id="anecdoteForm" class="admin-form">
+                <label class="admin-field" for="anecdoteTitle">1. Title
+                    <input id="anecdoteTitle" name="title" maxlength="120" required placeholder="A short, memorable title">
+                </label>
+                <label class="admin-field" for="anecdoteOpening">2. Opening
+                    <textarea id="anecdoteOpening" name="opening" rows="3" maxlength="500" required placeholder="A sentence that draws readers in"></textarea>
+                </label>
+                <label class="admin-field" for="anecdoteBody">3. Story
+                    <textarea id="anecdoteBody" name="body" rows="9" maxlength="12000" required placeholder="Write the anecdote here. Separate paragraphs with a blank line."></textarea>
+                </label>
+                <p class="admin-hint">The date is set to today when you save. Entries are stored in this browser only.</p>
+                <div class="actions">
+                    <button class="btn primary" type="submit">Save anecdote <span aria-hidden="true">→</span></button>
+                    <a class="btn" href="anecdotes.html">View anecdotes</a>
+                </div>
+                <p class="admin-status" id="formStatus" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <section class="section admin-saved" id="savedPanel" hidden>
+            <div class="section-head"><div><span class="eyebrow">Your drafts, saved locally</span><h2>Recent additions</h2></div></div>
+            <div class="admin-entry-list" id="entryList"></div>
+        </section>
+
+        <section class="about-box admin-login" id="loginPanel" aria-labelledby="loginTitle">
+            <span class="eyebrow">Access required</span>
+            <h2 id="loginTitle">Sign in to continue.</h2>
+            <p>Enter the editor credentials to open the writing desk.</p>
+            <form id="loginForm" class="admin-form" autocomplete="on">
+                <label class="admin-field" for="loginUsername">Username
+                    <input id="loginUsername" name="username" autocomplete="username" required>
+                </label>
+                <label class="admin-field" for="loginPassword">Password
+                    <input id="loginPassword" name="password" type="password" autocomplete="current-password" required>
+                </label>
+                <button class="btn primary" type="submit">Unlock editor →</button>
+                <p class="admin-status" id="loginStatus" role="alert" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+    <script src=".private/admin-auth.js"></script>
+    <script src="anecdote-admin.js"></script>
+</body>
+</html>

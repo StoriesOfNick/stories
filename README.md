@@ -27,7 +27,7 @@ Edit `data.js` and add objects to the `STORIES` array. Each story has `id`, `tit
 - Dark mode and font-size preference use browser localStorage.
 - The site-wide view counter uses GoatCounter so totals are shared between visitors and persist across devices. Create a free GoatCounter site, enable **Allow adding visitor counts on your website** in its settings, then set `GOATCOUNTER_ENDPOINT` near the top of `app.js` to your site's counting endpoint (for example, `https://your-code.goatcounter.com/count`). The counter is added to public page footers automatically. GoatCounter caches its public counter response for up to four hours, so displayed totals may take a little while to reflect new visits.
 - Anecdotes added in the editor are saved in that browser's localStorage and appear on the Anecdotes page in that same browser. They are not automatically shared with other visitors or devices; a backend is required for site-wide publishing.
-- Demo editor credentials: username `editor`, password `Story!2026`. They are Base64-obscured in `.private/admin-auth.js`, not encrypted. Because this is a static site, the login can be bypassed and the credentials can be recovered; do not use it to protect sensitive content. `.nojekyll` allows the hidden config file to be served on GitHub Pages.
+ `.nojekyll` allows the hidden config file to be served on GitHub Pages.
 - Sample stories are original demo text. Replace before public launch if desired.
 - Google Fonts is optional; the site has local font fallbacks.
 - All links are relative, so the site works in a GitHub Pages project repository.
